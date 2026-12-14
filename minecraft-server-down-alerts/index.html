@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft server down alerts and uptime history in Discord</title>
+<meta name="description" content="A Discord alert when your Minecraft server goes down, another when it's back, and uptime graphs. Nothing to install on the server. Free for 10 servers.">
+<meta name="theme-color" content="#111511">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Coppice">
+<meta property="og:title" content="Minecraft server down alerts and uptime history in Discord">
+<meta property="og:description" content="A Discord alert when your Minecraft server goes down, another when it's back, and uptime graphs. Nothing to install on the server. Free for 10 servers.">
+<meta property="og:url" content="https://coppicebot.com/minecraft-server-down-alerts/">
+<meta property="og:image" content="https://coppicebot.com/img/coppice-icon-512.png">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preload" href="../fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://coppicebot.com/minecraft-server-down-alerts/">
+</head>
+<body>
+<header class="top wrap">
+  <a class="mark" href="../">Coppice</a>
+  <nav aria-label="Sections"><a href="../#outage">How it works</a><a href="../#pricing">Pricing</a><a href="../commands/">Commands</a><a href="../#help">Help</a></nav>
+  <a class="small-add" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add to Discord</a>
+</header>
+<main>
+<article class="legal wide wrap">
+<h1>Minecraft server down alerts and uptime history in Discord</h1>
+<p>Coppice checks your Minecraft server from the internet, the way a player's server list does. When the
+server stops answering, it posts one alert in your Discord and can ping a role. When the server answers
+again, it posts how long it was down. Every check also feeds an uptime graph you can pull up with one
+command. Nothing is installed on the Minecraft server.</p>
+<div class="actions"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add Coppice to Discord</a></div>
+
+<h2>Set it up</h2>
+<ol>
+  <li>Add Coppice to your Discord. You need the Manage Server permission.</li>
+  <li>In the channel where you want the status card, run <code>/coppice setup</code> with the address
+  players type, like <code>/coppice setup play.example.net</code>.</li>
+  <li>That's it. Alerts go to the same channel. To send them somewhere else and ping a role, run
+  <code>/coppice alerts</code> with the channel and the role.</li>
+</ol>
+<p>Not sure it can reach your server? <code>/coppice status</code> with the address checks it once and watches nothing.</p>
+
+<h2>What counts as down</h2>
+<p>One missed answer can be a blip, so it never alerts on its own. Coppice checks every 60 seconds
+(every 30 on Premium). When a check gets no answer, it checks again 20 seconds later. Two misses in a
+row, and the server counts as down: the alert goes out and the card turns red.</p>
+<p>From the moment a server stops answering, that adds up to at most about a minute and a half on Free
+and about a minute on Premium, plus however long Discord takes to deliver the message.</p>
+
+<figure class="mock" aria-label="Example: a down alert and a back-online alert in a Discord channel">
+<div class="discord">
+  <div class="dc-head"><span class="hash" aria-hidden="true">#</span>server-alerts</div>
+  <div class="dc-body">
+    <div class="msg">
+      <div class="avatar" aria-hidden="true">c</div>
+      <div>
+        <div class="who"><span class="name">Coppice</span><span class="app">APP</span><time>Today at 9:51 PM</time></div>
+        <div><span class="mention">@Admins</span></div>
+        <div class="embed offline">
+          <div class="e-title"><span class="st" aria-hidden="true"></span>Survival (play.example.net) is offline</div>
+          <p class="e-desc">Down since 20 seconds ago (9:51 PM).<br>Confirmed by 2 failed checks in a row, so this isn't a blip.</p>
+          <p class="e-foot">Coppice</p>
+        </div>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="avatar" aria-hidden="true">c</div>
+      <div>
+        <div class="who"><span class="name">Coppice</span><span class="app">APP</span><time>Today at 10:39 PM</time></div>
+        <div class="embed">
+          <div class="e-title"><span class="st" aria-hidden="true"></span>Survival (play.example.net) is back online</div>
+          <p class="e-desc">It was down for about 48 min.</p>
+          <p class="e-foot">Coppice</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption class="mock-note">The two alerts, with Coppice's real wording. The server, role and times are examples.</figcaption>
+</figure>
+
+<h2>What you get</h2>
+<ul>
+  <li><strong>One alert per outage.</strong> While the server stays down, Coppice keeps checking but doesn't post again.
+  The status card shows "Offline since" and the last error it got.</li>
+  <li><strong>A back-online alert</strong> with how long the server was down. One good answer is enough to count it as back.</li>
+  <li><strong>A role ping</strong>, if you pick a role. Coppice doesn't have the Mention Everyone permission, so the role
+  must allow anyone to mention it. Coppice tells you when you pick a role that needs this.</li>
+  <li><strong>Quiet hours</strong>, on Free and Premium. <code>/coppice quiethours 23:00 07:00 America/New_York</code>
+  holds alerts overnight. When the window ends, one summary lists what happened to each server, and the role is
+  pinged only if something is still down. The card keeps updating all night.</li>
+  <li><strong>Your own alert wording</strong>, on Premium. <code>/coppice alerttext</code> adds your words to the
+  offline and back-online alerts, up to 300 characters, with <code>{server}</code> and <code>{downtime}</code> filled in.</li>
+</ul>
+
+<h2>Uptime history</h2>
+<p><code>/coppice graph</code> with a watched server's address or nickname draws players and ping over time,
+with outages shaded red. Under the graph: uptime as a percentage, peak and average players, average ping and the
+number of outages.</p>
+<ul>
+  <li>Free: the last 24 hours, 7 days or 30 days. Premium adds 90 days.</li>
+  <li>Coppice saves a point every 5 minutes, and saves each change between online and offline the moment it's
+  confirmed, so short outages still show.</li>
+  <li>History starts when you run setup. The first graph is ready about 10 minutes later.</li>
+  <li>Uptime counts only the time Coppice has data for. If Coppice itself was down, that time isn't counted for or against your server.</li>
+</ul>
+<figure class="figure">
+  <img src="../img/graph-7d.png" width="1100" height="550" loading="lazy"
+    alt="A Coppice graph of one week: players rise and fall each day, ping stays near 38 ms, and one 48-minute outage is shaded red. 99.50 percent uptime.">
+  <figcaption><code>/coppice graph</code> for 7 days, drawn by Coppice's own code from example data.</figcaption>
+</figure>
+<p>If Premium ends, history older than 31 days is kept for 7 more days, then deleted. Nothing newer is touched.</p>
+
+<h2>Other ways to get down alerts</h2>
+<p>A status bot isn't the only way. These were read on their own pages on 12/13/2026 (12/10/2026 for the host and plugin lines).</p>
+<ul>
+  <li><strong>Uptime Kuma</strong> is a self-hosted monitoring tool (MIT licence) that you run on your own machine.
+  It can watch a TCP port and send notifications to Discord. Its README doesn't list a Minecraft-specific check, so
+  expect "port open or closed" rather than players and version. Run it somewhere other than the game server, or a
+  crash takes it down too.</li>
+  <li><strong>A plugin inside the server.</strong> DiscordSRV can post start and stop messages and has a watchdog that
+  posts when the server freezes. A hard crash, a power cut or a network outage stops the plugin with the server,
+  so those go unreported. Many servers run a plugin for chat and an outside check for down alerts.</li>
+  <li><strong>Your host.</strong> Some hosts send their own downtime alerts to Discord. ZAP-Hosting, for one, includes them
+  in a paid pass. Check your host's help pages.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li>Checks come from one place, a server in New York. A network problem near your players won't show, and one near New York can look like an outage.</li>
+  <li>Coppice sees what a player's server list sees: online or not, players, version, message of the day and ping. It doesn't see lag inside the game, plugins or the console.</li>
+  <li>Free hosts often put an empty server to sleep and answer with a stand-in. Coppice shows that as amber “Asleep or starting up” and sends no alert. A host that stops answering altogether reads as offline.</li>
+  <li>Realms can't be checked. A Realm has no public address.</li>
+  <li>A server that was never online since setup gets no "went offline" alert. Setup already told you it couldn't reach it.</li>
+  <li>If Discord is down, alerts wait for it. An alert that can't be sent within an hour is dropped.</li>
+  <li>Don't rely on it alone for anything critical. <a href="../status/">What is and isn't watched</a>.</li>
+</ul>
+
+<h2>Free and Premium</h2>
+<p>Down alerts, back-online alerts, role pings, quiet hours and graphs up to 30 days are free for up to 10 servers per
+Discord. Premium is $4.99 a month per Discord: 25 servers, 90-day graphs, your own alert wording and checks every 30
+seconds. <a href="../#pricing">Plans</a> · <a href="../commands/">All commands</a>.</p>
+
+<div class="actions"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add Coppice to Discord</a></div>
+<p>Questions? Ask in the <a href="https://discord.gg/HShS7neASg">Support server</a>.</p>
+<p class="fine">Written with AI assistance (Claude) and checked against Coppice's own code before publishing. Updated 12/14/2026.</p>
+</article>
+</main>
+<footer class="wrap">
+  <p><a href="https://discord.gg/HShS7neASg">Support server</a> · <a href="mailto:support@coppicebot.com">support@coppicebot.com</a> · <a href="../commands/">Commands</a> · <a href="../status/">Status</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · <a href="../mcstatusbot/">Moving from MCStatusBot?</a></p>
+
+  <p>Coppice is run from Georgia, USA. Contact: <a href="mailto:support@coppicebot.com">support@coppicebot.com</a>.</p>
+  <p>Built and run with AI assistance. A person owns Coppice and is accountable for it. <a href="../privacy/#ai">How AI is used</a>.</p>
+  <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+</body>
+</html>
