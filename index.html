@@ -142,7 +142,7 @@
         <ul class="plain">
           <li><strong>The address</strong> is what players type under Multiplayer, Add Server (Java) or Servers, Add Server (Bedrock), like <code>play.example.net</code> or <code>1.2.3.4:25565</code>. Your host's control panel shows it too.</li>
           <li><strong>Realms</strong> can't be checked. A Realm has no public address.</li>
-          <li><strong>Hosts that sleep an empty server</strong> (common on free plans) answer however they answer players, which may read as offline. Coppice reports what it sees.</li>
+          <li><strong>Hosts that sleep an empty server</strong> (common on free plans) often answer with a stand-in. Coppice shows that as amber “Asleep or starting up” and sends no alert. A host that stops answering altogether reads as offline.</li>
         </ul>
       </div>
       <div class="perm">
@@ -182,7 +182,7 @@
       </figure>
     </div>
     <dl class="facts">
-      <div><dt>Graphs</dt><dd>Players, ping and uptime for the last 24 hours, 7 days or 30 days, with peak and average players and an outage count.</dd></div>
+      <div><dt>Graphs</dt><dd>Players, ping and uptime for the last 24 hours, 7 days or 30 days, with peak and average players and an outage count. <a href="minecraft-server-down-alerts/">Down alerts and uptime history</a>.</dd></div>
       <div><dt>Quiet hours</dt><dd>Alerts wait overnight in your time zone and arrive as one summary when the window ends. The card keeps updating.</dd></div>
       <div><dt>Patch notes</dt><dd>Each new Minecraft Java release, posted to a channel you pick.</dd></div>
       <div><dt>Nicknames and card color</dt><dd>Call it Survival instead of play.example.net, on the card, alerts and lists. Pick the card's color.</dd></div>
@@ -213,7 +213,7 @@
     <p class="note"><strong>Where the money goes:</strong> Premium pays for the server Coppice runs on. If Coppice ever
     closes, you get at least 30 days' notice in the support server and no new Premium charges.</p>
     <p class="note"><strong>If Premium ends,</strong> servers over the free limit pause (newest first) and
-    start again when Premium is back. Graph history older than 31 days is deleted within the hour.
+    start again when Premium is back. Graph history older than 31 days is kept 7 more days, then deleted.
     Nothing else is lost.</p>
     <p class="note"><strong>Referrals:</strong> <code>/coppice premium</code> shows your Discord's code. When
     another community enters it with <code>/coppice redeem</code> within 14 days of adding Coppice, and Coppice is still
