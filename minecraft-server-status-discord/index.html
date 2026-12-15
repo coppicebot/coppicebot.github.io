@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft server status in Discord: 4 ways compared</title>
+<meta name="description" content="Show your Minecraft server status in Discord with a status bot, a webhook script, a plugin or your host's panel. What each needs, costs and misses.">
+<meta name="theme-color" content="#111511">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Coppice">
+<meta property="og:title" content="Minecraft server status in Discord: 4 ways compared">
+<meta property="og:description" content="Show your Minecraft server status in Discord with a status bot, a webhook script, a plugin or your host's panel. What each needs, costs and misses.">
+<meta property="og:url" content="https://coppicebot.com/minecraft-server-status-discord/">
+<meta property="og:image" content="https://coppicebot.com/img/coppice-icon-512.png">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preload" href="../fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://coppicebot.com/minecraft-server-status-discord/">
+</head>
+<body>
+<header class="top wrap">
+  <a class="mark" href="../">Coppice</a>
+  <nav aria-label="Sections"><a href="../#outage">How it works</a><a href="../#pricing">Pricing</a><a href="../commands/">Commands</a><a href="../#help">Help</a></nav>
+  <a class="small-add" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add to Discord</a>
+</header>
+<main>
+<article class="legal wide wrap">
+<h1>How to show Minecraft server status in Discord (4 ways)</h1>
+<p>There are four ways to put a Minecraft server's status in a Discord channel:</p>
+<ol>
+  <li>A status bot you add to Discord, such as Coppice.</li>
+  <li>A webhook script you run yourself.</li>
+  <li>A plugin or mod installed on the server.</li>
+  <li>A Discord feature built into your host's panel, if your host has one.</li>
+</ol>
+<p>They differ in what you install, who keeps it running and what they can see. A plugin sees inside the server
+but goes quiet when the server crashes. A bot or script checks from outside, so it sees a crash, but only sees what
+the server tells the public. A host's panel can be the simplest of all, if your host offers it. This page says when
+each one is the better pick.</p>
+
+<h2>The four ways at a glance</h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Status bot</th><th scope="col">Webhook script</th><th scope="col">Server plugin</th><th scope="col">Host panel</th></tr></thead>
+<tbody>
+<tr><th scope="row">What you install</th><td>Nothing on the server. You add the bot to Discord.</td><td>A script on a machine that runs all day.</td><td>A plugin on the server (needs file access).</td><td>Nothing. You turn it on in the panel.</td></tr>
+<tr><th scope="row">Live status card</th><td>Yes</td><td>Yes, if the script edits one message</td><td>Channel topic or name, every 10 minutes at best</td><td>Mostly alerts only; some hosts have their own bot</td></tr>
+<tr><th scope="row">Sees a crash</th><td>Yes, checks from outside</td><td>Yes, if it runs on another machine</td><td>Not a hard crash; can flag a frozen server</td><td>Yes, checks from outside</td></tr>
+<tr><th scope="row">Slash commands</th><td>Yes</td><td>No</td><td>Depends on the plugin</td><td>Depends on the host</td></tr>
+<tr><th scope="row">Cost</th><td>Coppice: free for up to 10 servers per Discord</td><td>Free, plus the machine it runs on</td><td>Free (DiscordSRV is open source)</td><td>Often a paid tier</td></tr>
+</tbody>
+</table>
+
+<h2>Way 1: a status bot</h2>
+<p>A status bot is a Discord app someone else runs. You invite it to your Discord, give it the address players type,
+and it checks the server from the internet on a timer. It keeps one card up to date and sends an alert when the server
+stops answering.</p>
+<p><strong>How it checks.</strong> A Java server answers a "status ping" on its game port (25565 by default) with its
+version, players online and the maximum, a sample of player names and its message of the day. A server with
+<code>enable-status=false</code> in its settings hides from this ping and looks offline even though players can join.
+Bedrock servers answer a different ping on port 19132 by default, and since Bedrock 26.60 many answer only a newer
+status check (see the Bedrock note below).</p>
+<p><strong>Good:</strong></p>
+<ul>
+  <li>Nothing to install on the server, so it works on hosts that don't allow plugins.</li>
+  <li>It checks from outside, so it sees crashes, power cuts and network drops.</li>
+  <li>One bot can watch several servers.</li>
+  <li>Members can check status themselves with a command.</li>
+</ul>
+<p><strong>Not so good:</strong></p>
+<ul>
+  <li>It only sees what the server tells the public: online or not, players, version, message of the day and ping.
+  Lag inside the game, plugins and the console are invisible to it.</li>
+  <li>It checks from where the bot runs. Coppice checks from one place, a server in New York, so a problem near your
+  players won't show.</li>
+  <li>It depends on Discord. If Discord is down, cards and alerts wait.</li>
+  <li>Someone else runs it. If the bot stops, your card stops.</li>
+</ul>
+<p>Other status bots exist, including open-source ones you can run on your own machine. Running one yourself has the
+same trade-offs as the webhook script below, plus a bot token to keep safe.</p>
+
+<h2>Way 2: a webhook script</h2>
+<p>A Discord webhook is a link tied to one channel. Any program that has the link can post messages there, with no bot
+account. You make one under Server Settings, Integrations (you need the Manage Webhooks permission).</p>
+<p><strong>How it works.</strong> A short script asks the server for its status, either directly with the status ping
+or through a free public status website, and posts the result to the webhook. To keep one card instead of a new message
+every time, the script saves the first message's ID and edits that message on each check, which Discord's webhook API
+allows. Public status websites cache their answers, so a card fed by one can be a few minutes behind.</p>
+<p><strong>Good:</strong></p>
+<ul>
+  <li>Free, apart from the machine it runs on.</li>
+  <li>The card looks exactly the way you write it.</li>
+  <li>No bot to invite and no bot permissions to grant.</li>
+</ul>
+<p><strong>Not so good:</strong></p>
+<ul>
+  <li>Something has to run the script all day. If that machine stops, the card stops and nobody is told.</li>
+  <li>Run it on the same machine as the game server and a crash takes the script down too.</li>
+  <li>You write and maintain the code, including backing off when Discord says you're posting too fast.</li>
+  <li>One way only: members can't type a command to check status.</li>
+  <li>The link is the key. Anyone who gets it can post in that channel, so keep it private and replace it if it leaks.</li>
+</ul>
+
+<h2>Way 3: a server plugin or mod</h2>
+<p>A plugin runs inside the Minecraft server. The best known for Discord is DiscordSRV, a free, open-source plugin
+whose main job is linking in-game chat with a Discord channel. Status is a side feature:</p>
+<ul>
+  <li>start and stop messages to a channel;</li>
+  <li>a channel topic or name that shows the player count, updated every 10 minutes at best (Discord's rate limits);</li>
+  <li>a watchdog that posts when the server freezes.</li>
+</ul>
+<p>DiscordSRV runs on Spigot, Paper and similar Java servers, and you make your own Discord bot for it. For Fabric,
+Forge and NeoForge there are other mods, such as Discord Integration. Bedrock Dedicated Server doesn't run these plugins.</p>
+<p><strong>Good:</strong></p>
+<ul>
+  <li>Free and open source.</li>
+  <li>Sees what only the server knows: chat, deaths, the console, a frozen game.</li>
+  <li>Two-way chat between Discord and the game, which no outside checker can do.</li>
+</ul>
+<p><strong>Not so good:</strong></p>
+<ul>
+  <li>Needs file access to install, which some hosts limit.</li>
+  <li>It lives inside the server. A clean shutdown gets a message and a freeze gets a watchdog post, but a hard crash,
+  a power cut or a network outage stops the plugin with the server, so nothing is posted.</li>
+  <li>It needs updating with each Minecraft version.</li>
+</ul>
+<p>Many servers run a plugin for chat and an outside check for down alerts.</p>
+
+<h2>Way 4: your host's panel</h2>
+<p>Some hosts check your server from their side and can post to Discord. For example, ZAP-Hosting has downtime alerts
+to a Discord channel as part of a paid pass, and exaroton has its own Discord bot that shows live status and lets
+allowed members start the server. Other hosts have nothing for Discord. Whether you have this depends entirely on your
+host, so check its help pages.</p>
+<p><strong>Good:</strong> nothing to install or run; the host checks from outside; some can start and stop the
+server from Discord, which an outside bot can't.</p>
+<p><strong>Not so good:</strong> only for that host, and you lose it if you move; often part of a paid tier; most are
+admin alerts rather than a live card with players.</p>
+
+<h2>A note on Bedrock</h2>
+<p>Bedrock's network changed with version 26.60 (October 2026). Many Bedrock servers stopped answering the old status
+ping and answer only a newer one, so a lot of status tools started showing working Bedrock servers as offline. Coppice
+asks both ways at once, since 12/14/2026, and uses whichever answers. If another tool shows your Bedrock server as
+offline while players are on, this is the likely reason.</p>
+<p>Realms can't be checked by any status bot, Coppice included: a Realm has no public address.</p>
+
+<h2>Which should I pick?</h2>
+<table>
+<thead><tr><th scope="col">Your situation</th><th scope="col">Best fit</th></tr></thead>
+<tbody>
+<tr><td>Free or locked-down host, no plugin access</td><td>A status bot</td></tr>
+<tr><td>You want Discord chat in the game and back</td><td>A plugin, plus a bot or script for crash alerts</td></tr>
+<tr><td>Your host offers Discord alerts and you only need "it's down"</td><td>Your host's panel</td></tr>
+<tr><td>You write code and have a machine that's always on</td><td>A webhook script</td></tr>
+<tr><td>Several servers, or Java and Bedrock together</td><td>A status bot that watches more than one</td></tr>
+<tr><td>You want start and stop buttons in Discord</td><td>Your host's own bot, if it has one</td></tr>
+</tbody>
+</table>
+
+<h2>If you pick Coppice</h2>
+<ol>
+  <li>Add Coppice to your Discord. You need the Manage Server permission. It asks only for view, send, embed, attach
+  and read-history permissions, not admin rights or message content.</li>
+  <li>In the channel you want, run <code>/coppice setup</code> with the address players type, like
+  <code>/coppice setup play.example.net</code>. Coppice works out whether it's Java or Bedrock, and follows the
+  address's SRV record the way the Minecraft client does.</li>
+  <li>The card appears in that channel: online or offline, players, version, ping and the message of the day, checked
+  every 60 seconds. If the server misses two checks in a row, one alert goes to the same channel; <code>/coppice alerts</code>
+  sends it elsewhere and pings a role.</li>
+</ol>
+<p>Not sure it can reach your server? <code>/coppice status</code> with the address checks it once and watches
+nothing. Free hosts that put an empty server to sleep often answer with a stand-in; Coppice shows that as amber
+"Asleep or starting up" and doesn't alert. Coppice only checks the address. It never starts, restarts or keeps a server
+online, and it doesn't rename channels. More on alerts and graphs:
+<a href="../minecraft-server-down-alerts/">down alerts and uptime history</a> · <a href="../commands/">all commands</a>.</p>
+<p>Free covers up to 10 servers per Discord, with alerts, quiet hours and 30 days of graphs. Premium is $4.99 a month
+per Discord for 25 servers, 90-day graphs, your own alert wording and checks every 30 seconds.
+<a href="../#pricing">Plans</a>.</p>
+
+<h2>Questions</h2>
+<p><strong>Is there a bot that shows my Aternos server's status?</strong> A status bot can watch the address players
+type, which doesn't touch the Aternos website. A sleeping Aternos server answers with a stand-in, which Coppice shows
+as "Asleep or starting up". Aternos's rules forbid using bots to keep a server online or to automate its website, and
+Coppice does neither.</p>
+<p><strong>Why does the bot say my server is offline when it's online?</strong> Usually one of these: the address or
+port is wrong; the server has <code>enable-status=false</code>; it's a Bedrock 26.60 server and the tool only knows the
+old ping; the server can't be reached from where the checker runs; or a public status website is showing a cached answer.</p>
+<p><strong>Can I use a webhook instead of a bot?</strong> Yes. A script on an always-on machine can post a card and
+edit the same message on every check. It can't answer commands, and if the machine stops, the card stops.</p>
+<p><strong>How do I show the player count in a channel name?</strong> A plugin like DiscordSRV can rename a channel,
+at most every 10 minutes because of Discord's limits. A status bot's card shows the count inside the channel instead
+and updates on every check.</p>
+
+<div class="actions"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add Coppice to Discord</a></div>
+<p>Questions? Ask in the <a href="https://discord.gg/HShS7neASg">Support server</a>.</p>
+<p class="fine">Facts about other tools and hosts were read on their own pages on 12/10/2026 (host pages re-checked
+12/14/2026). Written with AI assistance (Claude) and checked against Coppice's own code before publishing. Updated 12/14/2026.</p>
+</article>
+</main>
+<footer class="wrap">
+  <p><a href="https://discord.gg/HShS7neASg">Support server</a> · <a href="mailto:support@coppicebot.com">support@coppicebot.com</a> · <a href="../commands/">Commands</a> · <a href="../status/">Status</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · <a href="../mcstatusbot/">Moving from MCStatusBot?</a></p>
+
+  <p>Coppice is run from Georgia, USA. Contact: <a href="mailto:support@coppicebot.com">support@coppicebot.com</a>.</p>
+  <p>Built and run with AI assistance. A person owns Coppice and is accountable for it. <a href="../privacy/#ai">How AI is used</a>.</p>
+  <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+</body>
+</html>
