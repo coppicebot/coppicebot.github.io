@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aternos server status in Discord: what a status bot can and can't do</title>
+<meta name="description" content="Show an Aternos server's status and player count in Discord. What a status bot sees while the server sleeps, and why it won't start the server for you.">
+<meta name="theme-color" content="#111511">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Coppice">
+<meta property="og:title" content="Aternos server status in Discord: what a status bot can and can't do">
+<meta property="og:description" content="Show an Aternos server's status and player count in Discord. What a status bot sees while the server sleeps, and why it won't start the server for you.">
+<meta property="og:url" content="https://coppicebot.com/aternos-server-status-discord/">
+<meta property="og:image" content="https://coppicebot.com/img/coppice-icon-512.png">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preload" href="../fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://coppicebot.com/aternos-server-status-discord/">
+</head>
+<body>
+<header class="top wrap">
+  <a class="mark" href="../">Coppice</a>
+  <nav aria-label="Sections"><a href="../#outage">How it works</a><a href="../#pricing">Pricing</a><a href="../commands/">Commands</a><a href="../#help">Help</a></nav>
+  <a class="small-add" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add to Discord</a>
+</header>
+<main>
+<article class="legal wide wrap">
+<h1>Aternos server status in Discord</h1>
+<p>Aternos runs free Minecraft servers that stop when the last player leaves. So the question that comes up most in an
+Aternos group's Discord is "is the server up?"</p>
+<p>A status bot can answer that in a channel: online or not, and how many players are on. This page explains what a
+bot can really see on Aternos, where it can mislead you, and what no bot should do for you. Coppice is one such bot,
+and the examples use it.</p>
+<p>Two things first:</p>
+<ul>
+  <li>A status bot can't start, wake or restart an Aternos server. That happens on the Aternos website or app.</li>
+  <li>Coppice never signs in to Aternos and never asks for your Aternos password.</li>
+</ul>
+
+<h2>What makes Aternos different</h2>
+<p>Many hosts go silent when a server stops. Aternos doesn't. While your server is stopped, its address still answers a
+status check, but the answer comes from Aternos, not from your server. It's a stand-in that says
+"● Offline" with 0 of 20 players. (Coppice checked two Aternos addresses on 12/15/2026 and both answered this way.)</p>
+<p>A simple status tool gets that wrong in one of two ways. Some see that something answered and show the server as
+online when nobody can join. Others show it red, as if it had crashed, when it's only waiting for someone to press
+Start.</p>
+
+<h2>What the card shows</h2>
+<table>
+<thead><tr><th scope="col">Card</th><th scope="col">What it means on Aternos</th></tr></thead>
+<tbody>
+<tr><th scope="row">🟢 Online</th><td>The server is running. The card shows players online, the version and the message of the day.</td></tr>
+<tr><th scope="row">💤 Asleep or starting up</th><td>Aternos answered in your server's place. It's stopped, or on its way up. Someone needs to start it on Aternos, or wait.</td></tr>
+<tr><th scope="row">🔴 Offline</th><td>Nothing answered at all, two checks in a row. On Aternos that's rare and usually means a problem on their side or with the address.</td></tr>
+</tbody>
+</table>
+<p>"Asleep or starting up" is one label on purpose. From outside, a bot can see that Aternos answered instead of your
+server. It can't see whether someone has pressed Start or where the server is in the Aternos queue. When the real
+server answers, the card turns green on the next check, within about a minute.</p>
+
+<h2>Set it up</h2>
+<ol>
+  <li>Add Coppice to your Discord. You need the Manage Server permission.</li>
+  <li>Copy your address from the Server page on Aternos. It ends in <code>aternos.me</code>, like
+  <code>example.aternos.me</code>.</li>
+  <li>In the channel you want, run <code>/coppice setup example.aternos.me</code> with your own address.</li>
+  <li>Start the server on Aternos and watch the card go from amber to green.</li>
+</ol>
+<p>Three notes on the address:</p>
+<ul>
+  <li><strong>Java Edition:</strong> use the <code>aternos.me</code> name with no port. Coppice looks up the port from
+  the name, the same way Minecraft does.</li>
+  <li><strong>Don't use the DynIP.</strong> That's the second address Aternos shows while the server runs, ending in
+  <code>aternos.host</code>. Aternos says it "changes every time you start your server", so the card would break at
+  the next start.</li>
+  <li><strong>Bedrock Edition:</strong> Bedrock players type the port themselves, so give Coppice the name and the port
+  together, like <code>example.aternos.me:12345</code>. Coppice reads Bedrock servers on both the old and the new
+  (NetherNet) connection. We haven't yet seen what a sleeping Aternos Bedrock server answers, so its card may show
+  red Offline, not amber, while it sleeps.</li>
+</ul>
+
+<h2>Alerts and uptime on a server that sleeps</h2>
+<p>An Aternos server stops every time the last player leaves. That's the host working as designed, not an outage, and
+Coppice treats it that way:</p>
+<ul>
+  <li>Going to sleep doesn't send a down alert. Alerts go out only when nothing answers at all, two checks in a row.</li>
+  <li>In uptime history, asleep time counts as up, because the address kept answering. The player graph shows the
+  sleeps plainly: 0 players.</li>
+  <li>If alerts at night bother you, <code>/coppice quiethours</code> holds them and sends one summary in the morning.</li>
+</ul>
+
+<h2>What a status bot won't do</h2>
+<p><strong>It won't start your server.</strong> Starting happens on the Aternos website or app. Aternos's
+<a href="https://aternos.gmbh/en/aternos/terms">terms</a> ban "Automatically accessing our website or automating
+actions on our website", and a bot that presses Start for you has to sign in as you to do it. If you want friends to
+be able to start the server, Aternos has its own way:
+<a href="https://support.aternos.org/en/1079-share-access">Share access</a> lets a friend start it from their own
+Aternos account, and you choose what else they can do.</p>
+<p><strong>It won't keep your server awake.</strong> Aternos's
+<a href="https://support.aternos.org/en/1014-24-7-hosting">24/7 hosting page</a> says "Using bots, scripts or other
+tricks to keep your server online 24/7 is against our terms of service." Coppice's check asks for the server's
+public status and hangs up. It never joins the game, so it's never a player keeping the server up.</p>
+<p><strong>It doesn't speak for Aternos.</strong> Aternos's terms don't mention status checks either way. The lines
+above are our reading of Aternos's own pages as of 12/15/2026. Coppice isn't connected to Aternos.</p>
+
+<h2>Free or paid</h2>
+<p>Everything on this page works on the free plan: the card, player count, down alerts and 30 days of uptime history,
+for up to 10 servers per Discord. Most Aternos groups never need more. Premium ($4.99 a month, bought inside Discord)
+adds room for 25 servers, 90 days of history and your own alert wording. <a href="../#pricing">Plans</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><strong>Can a Discord bot start my Aternos server?</strong> Not without signing in to Aternos as you, which
+Aternos's terms ban. Coppice doesn't and won't. To let friends start it, use Aternos's Share access and give them the
+Start permission.</p>
+<p><strong>Why do some status checkers say my Aternos server is online when it isn't?</strong> When it's stopped,
+Aternos still answers a status check with a stand-in. A tool that counts any answer as "online" gets fooled. Coppice
+reads the stand-in and shows "Asleep or starting up" instead.</p>
+<p><strong>How long does an Aternos server take to start?</strong> Usually a few minutes after you confirm your place in
+the queue, and longer when Aternos is busy and the queue is long. The card stays amber
+until the real server answers, then turns green on the next check.</p>
+<p><strong>Which address do I give the bot?</strong> The one ending in <code>aternos.me</code> that your players use
+(plus the port, on Bedrock). Not the DynIP ending in <code>aternos.host</code>, which changes at every start.</p>
+<p><strong>Will a status bot get my Aternos account suspended?</strong> We can only speak for Coppice. It checks the
+public address players use. It doesn't sign in to Aternos, press Start, join the game or keep the server awake, which
+are the things Aternos's rules name. How Aternos applies its rules is for Aternos to say.</p>
+
+<h2>Related pages</h2>
+<ul>
+  <li><a href="../minecraft-server-status-discord/">How to show Minecraft server status in Discord (4 ways)</a></li>
+  <li><a href="../minecraft-server-down-alerts/">Down alerts and uptime history</a></li>
+  <li><a href="../commands/">All commands</a></li>
+</ul>
+
+<div class="actions"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands">Add Coppice to Discord</a></div>
+<p>Questions? Ask in the <a href="https://discord.gg/HShS7neASg">Support server</a>.</p>
+<p class="fine">Aternos's pages were read on 12/15/2026. Written with AI assistance (Claude) and checked against
+Coppice's own code before publishing. Updated 12/15/2026.</p>
+</article>
+</main>
+<footer class="wrap">
+  <p><a href="https://discord.gg/HShS7neASg">Support server</a> · <a href="mailto:support@coppicebot.com">support@coppicebot.com</a> · <a href="../commands/">Commands</a> · <a href="../status/">Status</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · <a href="../mcstatusbot/">Moving from MCStatusBot?</a></p>
+
+  <p>Coppice is run from Georgia, USA. Contact: <a href="mailto:support@coppicebot.com">support@coppicebot.com</a>.</p>
+  <p>Built and run with AI assistance. A person owns Coppice and is accountable for it. <a href="../privacy/#ai">How AI is used</a>.</p>
+  <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+</body>
+</html>
