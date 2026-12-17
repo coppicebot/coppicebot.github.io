@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCStatusBot alternative: Coppice</title>
-<meta name="description" content="MCStatusBot's hosted bot shut down on 09/01/2026. Coppice is a hosted Minecraft status bot for Discord that answers the same /monitor, /status, /nickname, /default and /unmonitor commands. Free for up to 10 servers.">
+<title>MCStatusBot alternative: a hosted Minecraft status bot for Discord | Coppice</title>
+<meta name="description" content="MCStatusBot's hosted bot shut down on 09/01/2026. Coppice is a hosted MCStatusBot alternative: a Minecraft server status bot for Discord that answers the same commands. Free for up to 10 servers.">
 <meta name="theme-color" content="#111511">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coppice">
-<meta property="og:title" content="MCStatusBot alternative: Coppice">
-<meta property="og:description" content="MCStatusBot's hosted bot shut down on 09/01/2026. Coppice is a hosted Minecraft status bot for Discord that answers the same /monitor, /status, /nickname, /default and /unmonitor commands. Free for up to 10 servers.">
+<meta property="og:title" content="MCStatusBot alternative: a hosted Minecraft status bot for Discord">
+<meta property="og:description" content="MCStatusBot's hosted bot shut down on 09/01/2026. Coppice is a hosted MCStatusBot alternative: a Minecraft server status bot for Discord that answers the same commands. Free for up to 10 servers.">
 <meta property="og:url" content="https://coppicebot.com/mcstatusbot/">
 <meta property="og:image" content="https://coppicebot.com/img/coppice-icon-512.png">
 <link rel="icon" href="../favicon.png" type="image/png">
@@ -22,45 +22,105 @@
 <header class="top wrap">
   <a class="mark" href="../">Coppice</a>
   <nav aria-label="Sections"><a href="../#outage">How it works</a><a href="../#pricing">Pricing</a><a href="../commands/">Commands</a><a href="../#help">Help</a></nav>
-  <a class="small-add" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add to Discord</a>
+  <a class="small-add" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands">Add to Discord</a>
 </header>
 <main>
 <article class="legal wide wrap">
-<h1>Moving from MCStatusBot? Coppice answers the same commands.</h1>
-<p>MCStatusBot's hosted bot shut down on 09/01/2026, and its team asked users to find an
-alternative or host their own copy. If you'd rather not run your own bot, Coppice is a
-hosted Minecraft status bot for Discord. Add it, and the commands you already know work.</p>
-<div class="actions"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add Coppice to Discord</a></div>
+<h1>MCStatusBot alternative: a hosted Minecraft status bot for Discord</h1>
+<p>MCStatusBot showed Minecraft server status in more than 70,000 Discords. Its makers
+<a href="https://github.com/RahulR100/mcstatusbot#important-update">shut the hosted bot down on 09/01/2026</a>
+and asked users to "find an alternative, or host your own instance".</p>
+<p>Coppice is one alternative. It's hosted, so there's nothing for you to run, and it answers the MCStatusBot
+commands you already know: <code>/monitor</code>, <code>/status</code>, <code>/nickname</code>,
+<code>/default</code> and <code>/unmonitor</code>. It's free for up to 10 servers per Discord.</p>
+<div class="actions"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands">Add Coppice to Discord</a></div>
 
-<h2>The same commands</h2>
-<p><code>/monitor</code>, <code>/status</code>, <code>/nickname</code>, <code>/default</code> and
-<code>/unmonitor</code> answer in Coppice, with the option names MCStatusBot used. Java and Bedrock
-both work, and an empty platform is worked out for you. <a href="../commands/#carry-over">Exactly what carries over</a>.</p>
+<h2>Your choices now</h2>
+<table>
+<thead><tr><th scope="col">Choice</th><th scope="col">Good if</th><th scope="col">The catch</th></tr></thead>
+<tbody>
+<tr><th scope="row">Host your own MCStatusBot</th><td>You want the same voice-channel display and you're happy running a bot.
+The code is free and <a href="https://github.com/RahulR100/mcstatusbot/blob/main/HOSTING.md">its makers explain how</a>.</td>
+<td>You need your own bot account and a computer or server that stays on, and you keep it updated.</td></tr>
+<tr><th scope="row">Coppice</th><td>You want it to just work. Add it, run <code>/monitor</code>, done.</td>
+<td>It shows a status card in a text channel, not renamed voice channels.</td></tr>
+<tr><th scope="row">Something else</th><td>You'd rather use a server plugin, your host's panel or a script.</td>
+<td>Each works a little differently. <a href="../minecraft-server-status-discord/">Four ways to show status in Discord</a> lays them out.</td></tr>
+</tbody>
+</table>
+
+<h2>The commands carry over</h2>
+<p>The MCStatusBot command names answer in Coppice, with the same option names.</p>
+<table>
+<thead><tr><th scope="col">You type</th><th scope="col">In Coppice</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>/monitor</code></th><td>Starts watching a server and posts its status card. <code>nickname</code>, <code>default</code> and <code>platform</code> work as before. Leave platform empty and Coppice works out Java or Bedrock for you.</td></tr>
+<tr><th scope="row"><code>/status</code></th><td>Shows status and who's online, for your default server or any address.</td></tr>
+<tr><th scope="row"><code>/nickname</code></th><td>Renames a watched server.</td></tr>
+<tr><th scope="row"><code>/default</code></th><td>Sets your default server.</td></tr>
+<tr><th scope="row"><code>/unmonitor</code></th><td>Stops watching one server, or all of them with <code>server:all</code>.</td></tr>
+</tbody>
+</table>
+<p><a href="../commands/#carry-over">Every old command, in detail</a>.</p>
 
 <h2>What's different</h2>
-<p>MCStatusBot renamed voice channels. Coppice keeps one live status card in a text channel instead:
-online or offline, players, version, ping and how long it's been up. The card edits itself, so the
-channel stays clean.</p>
-<p>Coppice checks every 60 seconds. If your server fails to answer twice in a row, it posts one
-offline alert and can ping a role you pick, so one blip never pings anyone. When the server is back,
-you get a back-online alert with how long it was down.</p>
-<p>Old settings can't be imported: MCStatusBot's maintainer said no data is handed over. Run
-<code>/monitor</code> once per server and you're set.</p>
+<table>
+<thead><tr><th scope="col">Feature</th><th scope="col">MCStatusBot</th><th scope="col">Coppice</th></tr></thead>
+<tbody>
+<tr><th scope="row">Where status shows</th><td>Renamed voice channels</td><td>One live card in a text channel that edits itself</td></tr>
+<tr><th scope="row">What it shows</th><td>Online or offline, player count</td><td>Online or offline, players, version, ping, message of the day and how long it's been up</td></tr>
+<tr><th scope="row">Down alerts</th><td>Not in its feature list</td><td>Yes. One alert after two missed checks, with an optional role ping, then a back-online alert</td></tr>
+<tr><th scope="row">Uptime history</th><td>Not in its feature list</td><td>Graphs for 24 hours, 7 days and 30 days</td></tr>
+<tr><th scope="row">Free hosts that sleep</th><td>Not in its feature list</td><td>Shown as "Asleep or starting up", with no false alert. <a href="../aternos-server-status-discord/">How it reads Aternos</a></td></tr>
+</tbody>
+</table>
+<p>Coppice checks each server every 60 seconds. One blip never pings anyone: it takes two missed checks in a
+row. <a href="../minecraft-server-down-alerts/">How down alerts work</a>.</p>
 
-<h2>Free, with an optional Premium</h2>
-<p><strong>Free:</strong> up to 10 servers per Discord, offline and back-online alerts with an optional
-role ping, graphs for 24 hours, 7 days and 30 days, quiet hours, and new Minecraft versions posted
-to a channel.</p>
-<p><strong>Premium:</strong> $4.99 a month per Discord, bought in Discord's own store with
-<code>/premium</code>. It adds up to 25 servers and 90-day graphs. <a href="../#pricing">Plans</a>.</p>
+<h2>Move over in three steps</h2>
+<ol>
+  <li>Add Coppice to your Discord. You need the Manage Server permission.</li>
+  <li>In the channel where you want the card, run <code>/monitor</code> with your server's address, just as before.</li>
+  <li>Delete the old status voice channels if MCStatusBot left them behind. They stopped updating when the bot shut down.</li>
+</ol>
+<p>Old settings can't be copied over: MCStatusBot's maintainer said no data is handed on. So run
+<code>/monitor</code> once for each server.</p>
+
+<h2>Free, and what Premium adds</h2>
+<p>Everything above is free for up to 10 servers per Discord. Premium is $4.99 a month per Discord, bought inside
+Discord, and adds room for 25 servers, 90 days of history and your own alert wording.
+<a href="../#pricing">Plans</a>.</p>
 
 <h2>Permissions</h2>
-<p>View Channels, Send Messages, Embed Links, Attach Files and Read Message History. No admin rights,
-no message reading, no member lists. <a href="../privacy/">What it stores</a>.</p>
+<p>View Channels, Send Messages, Embed Links, Attach Files and Read Message History. No admin rights, no message
+reading, no member lists. <a href="../privacy/">What it stores</a>.</p>
 
-<div class="actions"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&permissions=117760&integration_type=0&scope=bot+applications.commands">Add Coppice to Discord</a></div>
+<h2>Questions people ask</h2>
+<p><strong>Is MCStatusBot still working?</strong> The hosted bot went offline on 09/01/2026, so channels it renamed
+no longer update. The code is still public, so you can host your own copy.</p>
+<p><strong>Why did my status voice channels stop updating?</strong> Most likely because the MCStatusBot that ran them
+was shut down. The channels stay, frozen on their last name, until you delete them.</p>
+<p><strong>Can Coppice import my MCStatusBot servers?</strong> No. The old bot's data wasn't handed on. Running
+<code>/monitor</code> once per server takes a minute.</p>
+<p><strong>Does Coppice rename voice channels like MCStatusBot did?</strong> No. It keeps one status card in a text
+channel. If you want voice channels, hosting your own MCStatusBot is the way.</p>
+<p><strong>Does it work with Bedrock servers?</strong> Yes, Java and Bedrock, including Bedrock servers on the newer
+NetherNet connection.</p>
+<p><strong>Is Coppice free?</strong> Yes, for up to 10 servers per Discord, with alerts and 30 days of history.</p>
+
+<h2>Related pages</h2>
+<ul>
+  <li><a href="../minecraft-server-status-discord/">How to show Minecraft server status in Discord (4 ways)</a></li>
+  <li><a href="../minecraft-server-down-alerts/">Down alerts and uptime history</a></li>
+  <li><a href="../aternos-server-status-discord/">Aternos server status in Discord</a></li>
+  <li><a href="../commands/">All commands</a></li>
+</ul>
+
+<div class="actions"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1570571016768589925&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands">Add Coppice to Discord</a></div>
 <p>Questions? Ask in the <a href="https://discord.gg/HShS7neASg">Support server</a>.</p>
-<p class="fine">Coppice is not affiliated with MCStatusBot or its team.</p>
+<p class="fine">Coppice is not affiliated with MCStatusBot or its team. MCStatusBot's page was read on 12/17/2026.
+Written with AI assistance (Claude) and checked against Coppice's own code and pages before publishing.
+Updated 12/17/2026.</p>
 </article>
 </main>
 <footer class="wrap">
